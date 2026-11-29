@@ -2,6 +2,8 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 from .models import Mascota, Especie
+from rest_framework import viewsets
+from .serializers import MascotaSerializer, EspecieSerializer
 
 # Create your views here.
 # INICIO, SOBRE NOSOTROS, MASCOTAS Y REGISTRO
@@ -39,3 +41,12 @@ def registro(request):
         form = UserCreationForm()
 
     return render(request, 'sesion/registro.html', {'form': form})
+
+class MascotaViewSet(viewsets.ModelViewSet):
+    queryset = Mascota.objects.all()
+    serializer_class = MascotaSerializer
+
+
+class EspecieViewSet(viewsets.ModelViewSet):
+    queryset = Especie.objects.all()
+    serializer_class = EspecieSerializer
