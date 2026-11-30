@@ -5,15 +5,18 @@
     font-size: large;
 }
 
+
 .huellitas {
     color: #000000 !important;
     font-size: large;
 }
 
+
 .botoncitos {
     background-color: rgba(110, 189, 116, 0.1);
     color: black;
 }
+
 
 .boton {
     color: #000000 !important;
@@ -24,6 +27,7 @@
     color: #ffffff !important;
 }
 
+
 .perfil {
     width: 60px;
     height: 60px;
@@ -33,10 +37,12 @@
     border: none;
 }
 
+
 .dato-usuario {
     padding: 2%;
     text-align: center;
 }
+
 
 .menu .menu-item img {
     width: 32px !important;
@@ -45,13 +51,16 @@
     vertical-align: middle;
 }
 
+
 .menu .fav:hover img {
     content: url("../img/fav-col.png");
 }
 
+
 .menu .administracion:hover img {
     content: url("../img/admin-col.png");
 }
+
 
 .menu .out:hover img {
     content: url("../img/logout-col.png");

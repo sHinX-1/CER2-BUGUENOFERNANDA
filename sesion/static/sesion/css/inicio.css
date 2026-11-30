@@ -2,21 +2,25 @@ body {
     background-image: url("../img/fondo_inicio1.jpg");
 }
 
+
 .borde {
     border: 2px outset rgb(15, 102, 12);
     border-radius: 12px;
     overflow: hidden;
 }
 
+
 .columnas {
     width: 100%;
     margin: 0;
 }
 
+
 .col {
     display: flex;
     justify-content: center;
 }
+
 
 .cabeceraT {
     text-align: center;

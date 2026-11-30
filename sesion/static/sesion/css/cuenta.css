@@ -6,12 +6,14 @@ body {
     min-height: 100vh;
 }
 
+
 .panel {
     margin-left: 10%;
     margin-right: 10%;
     padding: 5%;
     background-color: rgba(0, 0, 0, 0.4);
 }
+
 
 .panel form p {
     display: flex;
@@ -20,10 +22,12 @@ body {
     margin-bottom: 20px;
 }
 
+
 .panel label {
     font-weight: bold;
     text-align: left;
 }
+
 
 .panel input {
     width: 100%;
@@ -32,4 +36,3 @@ body {
     border-radius: 8px;
     box-sizing: border-box;
 }
-
