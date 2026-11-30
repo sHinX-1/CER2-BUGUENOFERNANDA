@@ -8,26 +8,20 @@
 {% endblock %}
 
 {% block content %}
+    <!-- Registro de usuarios -->
+    <div class="panel">
+        <h2> Crear cuenta de Adoptante </h2><br>
 
-<div class="panel">
+        {% if messages %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
 
-    <h2> Crear cuenta de Adoptante </h2><br>
-
-    {% if messages %}
-        {% for message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endif %}
-
-    <form method="POST">
-        {% csrf_token %}
-
-        {{ form.as_p }}
-
-        <button type="submit" class="btn-solid theme-success botoncito"> Registrarse </button>
-
-    </form>
-
-</div>
-
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-solid theme-success botoncito"> Registrarse </button>
+        </form>
+    </div>
 {% endblock %}

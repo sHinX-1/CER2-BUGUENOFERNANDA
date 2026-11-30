@@ -8,7 +8,7 @@
 {% endblock %}
 
 {% block content %}
-
+    <!-- Bienvenida peluditos -->
     <div class="inicio-peluditos"> 
         <img src="{%static 'sesion/img/peluditos1.png' %}">
     </div>
@@ -21,7 +21,10 @@
                 <form method="GET">
                     <h4 class="card-title"> Buscar por especie </h4>
 
-                    <p class="card-text"> Selecciona la especie que deseas visualizar: </p>
+                    <p class="card-text"> 
+                        Selecciona la especie que deseas visualizar: 
+                    </p>
+
                     <select name="especie" class="form-select mb-3">
                         <option value=""> Todas las mascotas </option>
                             {% for especie in especies %}
@@ -45,51 +48,46 @@
     <div class="row row-cols-1 md:row-cols-3 g-4">
 
         {% for mascota in mascotas %}
+            <div class="col">
+                <div class="card h-100">
 
-        <div class="col">
-            <div class="card h-100">
-
-                {% if mascota.imagen %}
-                    <img src="{{ mascota.imagen }}" class="card-img-top" alt="{{ mascota.nombre }}">
-                {% endif %}
-
-                <div class="card-body text-center">
-                    <h4 class="card-title">{{ mascota.nombre}}</h4>
-                    <p class="card-text">
-                        {{ mascota.especie.nombre }} · {{ mascota.edad_aproximada }}
-                    </p>
-
-                <div class="d-flex justify-content-center gap-2">
-                    <a class="btn-outline theme-success" href="{% url 'detalle' mascota.id %}" target="_blank"> Ver detalles </a>
-
-                    {% if user.is_authenticated %}
-                        <form method="POST" action="{% url 'alternar_favorito' mascota.id %}">
-                            {% csrf_token %}
-
-                            <input type="hidden" name="next" value="{{ request.path }}">
-
-                            {% if user in mascota.favoritos.all %}
-                                <button type="submit" class="btn-solid theme-primary">
-                                    <img src="{% static 'sesion/img/fav-col.png' %}"> Quitar de favoritos
-                                </button>
-                            {% else %}
-                                <button type="submit" class="btn-solid theme-primary">
-                                    <img src="{% static 'sesion/img/fav.png' %}"> Añadir a favoritos
-                                </button>
-                            {% endif %}
-
-                        </form>
-
+                    {% if mascota.imagen %}
+                        <img src="{{ mascota.imagen }}" class="card-img-top" alt="{{ mascota.nombre }}">
                     {% endif %}
 
-            </div>
+                    <div class="card-body text-center">
+                        <h4 class="card-title">{{ mascota.nombre}}</h4>
+                        <p class="card-text">
+                            {{ mascota.especie.nombre }} · {{ mascota.edad_aproximada }}
+                        </p>
+
+                        <div class="d-flex justify-content-center gap-2">
+                            <a class="btn-outline theme-success" href="{% url 'detalle' mascota.id %}" target="_blank"> Ver detalles </a>
+
+                            {% if user.is_authenticated %}
+                                <form method="POST" action="{% url 'alternar_favorito' mascota.id %}">
+                                    {% csrf_token %}
+
+                                    <input type="hidden" name="next" value="{{ request.path }}">
+
+                                    {% if user in mascota.favoritos.all %}
+                                        <button type="submit" class="btn-solid theme-primary">
+                                            <img src="{% static 'sesion/img/fav-col.png' %}"> Quitar de favoritos
+                                        </button>
+                                    {% else %}
+                                        <button type="submit" class="btn-solid theme-primary">
+                                            <img src="{% static 'sesion/img/fav.png' %}"> Añadir a favoritos
+                                        </button>
+                                    {% endif %}
+                                </form>
+                            {% endif %}
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        {% empty %}
-            <p> Actualmente no hay mascotas registradas :( </p>
+            {% empty %}
+                <p> Actualmente no hay mascotas registradas :( </p>
         {% endfor %}
     </div>
-    
 {% endblock %}

@@ -8,6 +8,7 @@
 {% endblock %}
 
 {% block content %}
+    <!-- Informe detallado de la mascota -->
     <div class="universo">
         <h1 class="titulo"> Informe de mascota </h1>
 
@@ -21,19 +22,19 @@
                 {% endif %}
 
                 <div class="datos">
-                    <p><strong>ID:</strong> {{ mascota.id }}</p>
-                    <p><strong>Nombre:</strong> {{ mascota.nombre }}</p>
-                    <p><strong>Especie:</strong> {{ mascota.especie.nombre }}</p>
-                    <p><strong>Raza:</strong> {{ mascota.raza }}</p>
-                    <p><strong>Sexo:</strong> {{ mascota.sexo.genero }}</p>
-                    <p><strong>Edad:</strong> {{ mascota.edad_aproximada }}</p>
+                    <p><strong> ID: </strong> {{ mascota.id }} </p>
+                    <p><strong> Nombre: </strong> {{ mascota.nombre }} </p>
+                    <p><strong> Especie: </strong> {{ mascota.especie.nombre }} </p>
+                    <p><strong> Raza: </strong> {{ mascota.raza }} </p>
+                    <p><strong> Sexo: </strong> {{ mascota.sexo.genero }} </p>
+                    <p><strong> Edad: </strong> {{ mascota.edad_aproximada }} </p>
                 </div>
             </div>
         </section>
 
         <hr><hr>
 
-        <!-- Aquí esta la descripción dada -->
+        <!-- Aquí esta la descripción dada por admins -->
         <section>
             <h2 class="subtitulo"> Descripción de la mascota </h2>
             <p>{{ mascota.descripcion }}</p>
@@ -44,8 +45,8 @@
         <!-- Info de la API DOG/CAT -->
         <section>
             {% if informacion_raza %}
+                <!-- Si es perrito -->
                 {% if mascota.especie.nombre|lower == "perro" %}
-
                     <h2 class="subtitulo"> Información canina 🐶 </h2>
 
                     <p> <strong> Origen: </strong> {{ informacion_raza.origin|default:"No disponible" }} </p>
@@ -53,23 +54,21 @@
                     <p> <strong> Grupo: </strong> {{ informacion_raza.breed_group|default:"No disponible" }} </p>
                     <p> <strong> Esperanza de vida (años): </strong>  {{ informacion_raza.life_span|default:"No disponible" }} </p>
 
+                <!-- Si es gatito -->
                 {% elif mascota.especie.nombre|lower == "gato" %}
-
                     <h2 class="subtitulo"> Información felina 😸 </h2>
 
                     <p> <strong> Origen:  </strong> {{ informacion_raza.origin|default:"No disponible" }} </p>
                     <p> <strong> Temperamento: </strong> {{ informacion_raza.temperament|default:"No disponible" }} </p>
                     <p> <strong> Esperanza de vida (años): </strong> {{ informacion_raza.life_span|default:"No disponible" }} </p>
                     <p> <strong> Descripción: </strong> {{ informacion_raza.description|default:"No disponible" }} </p>
-
                 {% endif %}
 
+
+            <!-- No hay info de nada nadita -->
             {% else %}
-
                 <p> No se encontró información adicional de esta raza :( </p>
-
             {% endif %}
-            
         </section>
 
         <hr>
