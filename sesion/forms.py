@@ -25,7 +25,6 @@ class Registro(UserCreationForm):
     )
 
 
-
     class Meta:
         model = User
         fields = [
@@ -45,5 +44,4 @@ class Registro(UserCreationForm):
             raise forms.ValidationError(
                 "Este correo electrónico ya está registrado."
             )
-
         return email

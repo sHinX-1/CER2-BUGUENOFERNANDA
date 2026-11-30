@@ -20,4 +20,3 @@ urlpatterns = [
     path('detalle/<int:id>/', views.detalle, name='detalle'),
     path('api/', include(router.urls)),
 ]
-

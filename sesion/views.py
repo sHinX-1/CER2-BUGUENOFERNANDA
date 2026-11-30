@@ -1,16 +1,16 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 from .models import Mascota, Especie
 from .forms import Registro
-from rest_framework import viewsets
 from .serializers import MascotaSerializer, EspecieSerializer
 import requests
 from django.conf import settings
-from django.contrib.auth.decorators import login_required
-from django.views.decorators.http import require_POST
+from rest_framework import viewsets
 
 
+## Para obtener la info desde la API por especie
 def obtener_informacion_raza(nombre_raza, especie):
-
     especie = especie.lower().strip()
 
     if especie == "perro":
@@ -24,16 +24,10 @@ def obtener_informacion_raza(nombre_raza, especie):
     else:
         return None
 
+
     try:
-        respuesta = requests.get(
-            url,
-            params={"q": nombre_raza},
-            headers={"x-api-key": api_key},
-            timeout=10
-        )
-
+        respuesta = requests.get(url, params={"q": nombre_raza}, headers={"x-api-key": api_key}, timeout=10)
         respuesta.raise_for_status()
-
         razas = respuesta.json()
 
         for raza in razas:
@@ -47,6 +41,7 @@ def obtener_informacion_raza(nombre_raza, especie):
         return None
 
 
+## Para agregar y eliminar favoritos con permanencia por usuario
 @login_required
 @require_POST
 def alternar_favorito(request, id):
@@ -100,10 +95,12 @@ def registro(request):
 
     return render(request, 'sesion/registro.html', {'form': form})
 
+
 @login_required
 def favoritos(request):
     mascotas = Mascota.objects.filter(favoritos=request.user)
     return render(request, 'sesion/favoritos.html', {'mascotas': mascotas})
+
 
 def detalle(request, id):
     mascota = get_object_or_404(Mascota, id=id)
@@ -120,7 +117,6 @@ def detalle(request, id):
         'mascota': mascota,
         'informacion_raza': informacion_raza
     })
-
 
 
 class MascotaViewSet(viewsets.ModelViewSet):
