@@ -5,6 +5,7 @@ body {
     background-repeat: no-repeat;
     min-height: 100vh;
 }
+ 
 
 .universo {
     margin-left: 10%;
@@ -14,6 +15,24 @@ body {
     background-color: rgba(219, 252, 216, 0.7);
 }
 
+
+.titulo {
+    text-align: center;
+    text-decoration: underline 3px;
+    padding-bottom: 2%;
+}
+
+
 .info {
     display: flex;
+}
+
+
+.datos {
+    padding-left: 4%;
+}
+
+
+.subtitulo {
+    padding-bottom: 2%;
 }

@@ -55,7 +55,7 @@
                                         Eres un usuario de tipo <strong> adoptante </strong> 
                                     </p>
                                     <hr class="menu-divider">
-                                    <a class="menu-item fav" href="#"> <img src="{% static 'sesion/img/fav.png' %}"> Mis favoritos </a>
+                                    <a class="menu-item fav" href="{% url 'favoritos' %}"> <img src="{% static 'sesion/img/fav.png' %}"> Mis favoritos </a>
                                     <hr class="menu-divider">
                                     <form method="POST" action="{% url 'logout' %}">
                                         {% csrf_token %}
@@ -85,7 +85,7 @@
                                         Eres un usuario de tipo <strong> adoptante </strong> 
                                     </p>
                                     <hr class="menu-divider">
-                                    <a class="menu-item fav" href="#"> <img src="{% static 'sesion/img/fav.png' %}"> Mis favoritos </a>
+                                    <a class="menu-item fav" href="{% url 'favoritos' %}"> <img src="{% static 'sesion/img/fav.png' %}"> Mis favoritos </a>
                                     <hr class="menu-divider">
                                     <a class="menu-item administracion" href="/admin/"> <img src="{% static 'sesion/img/admin.png' %}"> Panel de Administración </a>
                                     <hr class="menu-divider">

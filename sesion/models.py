@@ -1,4 +1,6 @@
 from django.db import models
+from django.conf import settings
+
 
 # Create your models here.
 class Especie (models.Model):
@@ -24,6 +26,7 @@ class Mascota(models.Model):
     imagen = models.URLField(max_length=500)
     especie = models.ForeignKey(Especie, to_field='nombre', on_delete=models.PROTECT)
     raza = models.CharField(max_length=100, default="No especificada")
+    favoritos = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name="mascotas_favoritas", blank=True)
 
     def __str__(self):
             return str(self.nombre)

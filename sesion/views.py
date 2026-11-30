@@ -5,6 +5,8 @@ from rest_framework import viewsets
 from .serializers import MascotaSerializer, EspecieSerializer
 import requests
 from django.conf import settings
+from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 
 
 def obtener_informacion_raza(nombre_raza, especie):
@@ -44,14 +46,30 @@ def obtener_informacion_raza(nombre_raza, especie):
         print("Error al consultar la API:", e)
         return None
 
+
+@login_required
+@require_POST
+def alternar_favorito(request, id):
+    mascota = get_object_or_404(Mascota, id=id)
+
+    if mascota.favoritos.filter(id=request.user.id).exists():
+        mascota.favoritos.remove(request.user)
+    else:
+        mascota.favoritos.add(request.user)
+
+    return redirect(request.POST.get('next', 'mascotas'))
+
+
 # Create your views here.
 # INICIO, SOBRE NOSOTROS, MASCOTAS Y REGISTRO
 
 def inicio(request):
     return render(request, 'sesion/inicio.html')
 
+
 def nosotros(request):
     return render(request, 'sesion/nosotros.html')
+
 
 def mascotas(request):
     lista_mascotas = Mascota.objects.all()
@@ -67,6 +85,7 @@ def mascotas(request):
         'especies': especies,
         'especie_seleccionada': especie_seleccionada})
 
+
 def registro(request):
     if request.method == 'POST':
         form = Registro(request.POST)
@@ -80,6 +99,11 @@ def registro(request):
         form = Registro()
 
     return render(request, 'sesion/registro.html', {'form': form})
+
+@login_required
+def favoritos(request):
+    mascotas = Mascota.objects.filter(favoritos=request.user)
+    return render(request, 'sesion/favoritos.html', {'mascotas': mascotas})
 
 def detalle(request, id):
     mascota = get_object_or_404(Mascota, id=id)
@@ -97,8 +121,6 @@ def detalle(request, id):
         'informacion_raza': informacion_raza
     })
 
-def favoritos(request):
-    return render(request, 'sesion/favoritos.html')
 
 
 class MascotaViewSet(viewsets.ModelViewSet):

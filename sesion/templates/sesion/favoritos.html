@@ -8,9 +8,44 @@
 {% endblock %}
 
 {% block content %}
-    
-    <div class="listita">
-        Hola :D
-    </div>
+    <h1 class="titulo"> Mis peluditos favoritos </h1>
+    <div class="row row-cols-1 md:row-cols-3 g-4 listita">
 
+        {% for mascota in mascotas %}
+
+        <div class="col">
+            <div class="card h-100">
+
+                {% if mascota.imagen %}
+                    <img src="{{ mascota.imagen }}" class="card-img-top" alt="{{ mascota.nombre }}">
+                {% endif %}
+
+                <div class="card-body text-center">
+                    <h4 class="card-title">{{ mascota.nombre}}</h4>
+                    <p class="card-text">
+                        {{ mascota.especie.nombre }} · {{ mascota.raza }}
+                    </p>
+
+                <div class="d-flex justify-content-center gap-2">
+                    <a class="btn-outline theme-success botonito" href="{% url 'detalle' mascota.id %}" target="_blank"> Ver detalles </a>
+
+                    {% if user.is_authenticated %}
+                        <form method="POST" action="{% url 'alternar_favorito' mascota.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-solid theme-primary botonito">
+                                <img src="{% static 'sesion/img/fav-col.png' %}"> Quitar de favoritos
+                            </button>
+                        </form>
+                    {% endif %}
+
+                </div>
+                </div>
+            </div>
+        </div>
+
+        {% empty %}
+            <p> No tienes mascotas favoritas :0 </p>
+        {% endfor %}
+    </div>
+    
 {% endblock %}

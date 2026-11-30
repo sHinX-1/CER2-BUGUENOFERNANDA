@@ -6,10 +6,26 @@ body {
     min-height: 100vh;
 }
 
+.titulo {
+    text-align: center;
+    margin-left: 2%;
+    margin-right: 2%;
+    margin-bottom: 1%;
+    padding: 1%;
+    border: 1px dashed gray;
+    background-color: rgba(219, 252, 216, 0.7);
+}
+
 .listita {
-    margin-left: 10%;
-    margin-right: 10%;
+    margin-left: 2%;
+    margin-right: 2%;
     padding: 5%;
     border: 1px dashed gray;
     background-color: rgba(219, 252, 216, 0.7);
+}
+
+.botonito {
+    width: auto;
+    padding: 5px 10px;
+    font-size: 13px;
 }

@@ -9,64 +9,87 @@
 
 {% block content %}
 
-<div class="inicio-peluditos"> 
-    <img src="{%static 'sesion/img/peluditos1.png' %}">
-</div>
-
-<div class="filtro">
-    <div class="card card-subtle theme-success">
-        <h5 class="card-header"> Filtro </h5>
-    <div class="card-body">
-        <form method="GET">
-            <h4 class="card-title">Buscar por especie</h4>
-
-            <p class="card-text"> Selecciona la especie que deseas visualizar: </p>
-            <select name="especie" class="form-select mb-3">
-                 <option value="">Todas las mascotas</option>
-                    {% for especie in especies %}
-                        <option value="{{ especie.nombre }}"
-                            {% if especie_seleccionada == especie.nombre %}selected{% endif %}>
-                            {{ especie.nombre }}
-                        </option>
-                    {% endfor %}
-            </select>
-
-            <div class="btnes"> 
-                <button type="submit" class="btn-solid theme-primary"> Filtrar </button>
-                <a href="{% url 'mascotas' %}" class="btn-solid theme-primary"> Limpiar </a>
-            </div>
-        </form>
+    <div class="inicio-peluditos"> 
+        <img src="{%static 'sesion/img/peluditos1.png' %}">
     </div>
-    </div>
-</div>
 
-<!-- TARJETAS DE ANIMALES -->
-<div class="row row-cols-1 md:row-cols-3 g-4">
+    <!-- Filtro para filtrar, ni modo -->
+    <div class="filtro">
+        <div class="card card-subtle theme-success">
+            <h5 class="card-header"> Filtro </h5>
+            <div class="card-body">
+                <form method="GET">
+                    <h4 class="card-title"> Buscar por especie </h4>
 
-    {% for mascota in mascotas %}
+                    <p class="card-text"> Selecciona la especie que deseas visualizar: </p>
+                    <select name="especie" class="form-select mb-3">
+                        <option value=""> Todas las mascotas </option>
+                            {% for especie in especies %}
+                                <option value="{{ especie.nombre }}"
+                                    {% if especie_seleccionada == especie.nombre %} selected {% endif %}>
+                                    {{ especie.nombre }}
+                                </option>
+                            {% endfor %}
+                    </select>
 
-    <div class="col">
-        <div class="card h-100">
-
-            {% if mascota.imagen %}
-                <img src="{{ mascota.imagen }}" class="card-img-top" alt="{{ mascota.nombre }}">
-            {% endif %}
-
-            <div class="card-body text-center">
-                <h4 class="card-title">{{ mascota.nombre}}</h4>
-                <p class="card-text">
-                    {{ mascota.especie.nombre }} · {{ mascota.edad_aproximada }}
-                </p>
-
-                <div class="d-flex justify-content-center">
-                    <a class="detallito-btn" href="{% url 'detalle' mascota.id %}" target="_blank"> Ver detalles </a>
-                </div>
+                    <div class="btnes"> 
+                        <button type="submit" class="btn-solid theme-primary"> Filtrar </button>
+                        <a href="{% url 'mascotas' %}" class="btn-solid theme-primary"> Limpiar </a>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
 
-    {% empty %}
-        <p> Actualmente no hay mascotas registradas :( </p>
-    {% endfor %}
-</div>
+    <!-- Tarjetitas -->
+    <div class="row row-cols-1 md:row-cols-3 g-4">
+
+        {% for mascota in mascotas %}
+
+        <div class="col">
+            <div class="card h-100">
+
+                {% if mascota.imagen %}
+                    <img src="{{ mascota.imagen }}" class="card-img-top" alt="{{ mascota.nombre }}">
+                {% endif %}
+
+                <div class="card-body text-center">
+                    <h4 class="card-title">{{ mascota.nombre}}</h4>
+                    <p class="card-text">
+                        {{ mascota.especie.nombre }} · {{ mascota.edad_aproximada }}
+                    </p>
+
+                <div class="d-flex justify-content-center gap-2">
+                    <a class="btn-outline theme-success" href="{% url 'detalle' mascota.id %}" target="_blank"> Ver detalles </a>
+
+                    {% if user.is_authenticated %}
+                        <form method="POST" action="{% url 'alternar_favorito' mascota.id %}">
+                            {% csrf_token %}
+
+                            <input type="hidden" name="next" value="{{ request.path }}">
+
+                            {% if user in mascota.favoritos.all %}
+                                <button type="submit" class="btn-solid theme-primary">
+                                    <img src="{% static 'sesion/img/fav-col.png' %}"> Quitar de favoritos
+                                </button>
+                            {% else %}
+                                <button type="submit" class="btn-solid theme-primary">
+                                    <img src="{% static 'sesion/img/fav.png' %}"> Añadir a favoritos
+                                </button>
+                            {% endif %}
+
+                        </form>
+
+                    {% endif %}
+
+            </div>
+                </div>
+            </div>
+        </div>
+
+        {% empty %}
+            <p> Actualmente no hay mascotas registradas :( </p>
+        {% endfor %}
+    </div>
+    
 {% endblock %}

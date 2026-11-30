@@ -15,6 +15,7 @@ urlpatterns = [
     path('registro/', views.registro, name='registro'),
     path('login/', auth_views.LoginView.as_view(template_name='sesion/login.html'), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('favorito/<int:id>/', views.alternar_favorito, name='alternar_favorito'),
     path('favoritos/', views.favoritos, name='favoritos'),
     path('detalle/<int:id>/', views.detalle, name='detalle'),
     path('api/', include(router.urls)),

@@ -7,11 +7,13 @@ class EspecieSerializer(serializers.ModelSerializer):
         model = Especie
         fields = '__all__'
 
+
 class GeneroSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Genero
         fields = '__all__'
+
 
 class MascotaSerializer(serializers.ModelSerializer):
 

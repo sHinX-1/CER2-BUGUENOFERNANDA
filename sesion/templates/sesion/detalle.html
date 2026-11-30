@@ -9,21 +9,15 @@
 
 {% block content %}
     <div class="universo">
-         <div class="universo">
-        <h1 class="titulo">Informe de mascota</h1>
+        <h1 class="titulo"> Informe de mascota </h1>
 
-        <!-- Identificación -->
-        <section>
-            <h2>Datos generales</h2>
+        <!-- Aquí hay datos generales -->
+        <section class="tipo">
+            <h2 class="subtitulo"> Datos generales </h2>
 
             <div class="info">
-
                 {% if mascota.imagen %}
-                    <img
-                        src="{{ mascota.imagen }}"
-                        alt="Fotografía de {{ mascota.nombre }}"
-                        width="250"
-                    >
+                    <img src="{{ mascota.imagen }}" width="250">
                 {% endif %}
 
                 <div class="datos">
@@ -34,56 +28,52 @@
                     <p><strong>Sexo:</strong> {{ mascota.sexo.genero }}</p>
                     <p><strong>Edad:</strong> {{ mascota.edad_aproximada }}</p>
                 </div>
-
             </div>
         </section>
 
-        <hr>
+        <hr><hr>
 
-        <!-- Descripción -->
+        <!-- Aquí esta la descripción dada -->
         <section>
-            <h2>Descripción de la mascota</h2>
+            <h2 class="subtitulo"> Descripción de la mascota </h2>
             <p>{{ mascota.descripcion }}</p>
         </section>
 
-        <hr>
+        <hr><hr>
 
-        <!-- Información de raza -->
+        <!-- Info de la API DOG/CAT -->
         <section>
             {% if informacion_raza %}
-
                 {% if mascota.especie.nombre|lower == "perro" %}
 
-                    <h2>Información canina</h2>
+                    <h2 class="subtitulo"> Información canina 🐶 </h2>
 
-                    <p>Origen: {{ informacion_raza.origin|default:"No disponible" }}</p>
-                    <p>Temperamento: {{ informacion_raza.temperament|default:"No disponible" }}</p>
-                    <p>Grupo: {{ informacion_raza.breed_group|default:"No disponible" }}</p>
-                    <p>Esperanza de vida: {{ informacion_raza.life_span|default:"No disponible" }}</p>
+                    <p> <strong> Origen: </strong> {{ informacion_raza.origin|default:"No disponible" }} </p>
+                    <p> <strong> Temperamento: </strong> {{ informacion_raza.temperament|default:"No disponible" }} </p>
+                    <p> <strong> Grupo: </strong> {{ informacion_raza.breed_group|default:"No disponible" }} </p>
+                    <p> <strong> Esperanza de vida: </strong>  {{ informacion_raza.life_span|default:"No disponible" }} </p>
 
                 {% elif mascota.especie.nombre|lower == "gato" %}
 
-                    <h2>Información felina</h2>
+                    <h2 class="subtitulo"> Información felina 😸 </h2>
 
-                    <p>Origen: {{ informacion_raza.origin|default:"No disponible" }}</p>
-                    <p>Temperamento: {{ informacion_raza.temperament|default:"No disponible" }}</p>
-                    <p>Esperanza de vida: {{ informacion_raza.life_span|default:"No disponible" }}</p>
-                    <p>Descripción: {{ informacion_raza.description|default:"No disponible" }}</p>
+                    <p> <strong> Origen:  </strong> {{ informacion_raza.origin|default:"No disponible" }} </p>
+                    <p> <strong> Temperamento: </strong> {{ informacion_raza.temperament|default:"No disponible" }} </p>
+                    <p> <strong> Esperanza de vida: </strong> {{ informacion_raza.life_span|default:"No disponible" }} </p>
+                    <p> <strong> Descripción: </strong> {{ informacion_raza.description|default:"No disponible" }} </p>
 
                 {% endif %}
 
             {% else %}
 
-                <p>No se encontró información adicional de esta raza.</p>
+                <p> No se encontró información adicional de esta raza :( </p>
 
             {% endif %}
         </section>
 
         <hr>
 
-        <a href="{% url 'mascotas' %}">
-            Volver al catálogo
-        </a>
+        <button class="btn-outline theme-success" href="{% url 'mascotas' %}"> Volver al catálogo </button>
     </div>
 
 {% endblock %}
