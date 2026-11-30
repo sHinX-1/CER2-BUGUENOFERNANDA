@@ -1,9 +1,9 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth import login
 from .models import Mascota, Especie
+from .forms import Registro
 from rest_framework import viewsets
 from .serializers import MascotaSerializer, EspecieSerializer
+from django.contrib import messages
 
 # Create your views here.
 # INICIO, SOBRE NOSOTROS, MASCOTAS Y REGISTRO
@@ -30,17 +30,23 @@ def mascotas(request):
 
 def registro(request):
     if request.method == 'POST':
-        form = UserCreationForm(request.POST)
+        form = Registro(request.POST)
 
         if form.is_valid():
             usuario = form.save()
-            login(request, usuario)
+            usuario.is_staff = False
+            usuario.is_superuser = False
+            messages.success(request,'¡Tu cuenta de adoptante ha sido creada exitosamente!')
+
             return redirect('inicio')
 
+            
+
     else:
-        form = UserCreationForm()
+        form = Registro()
 
     return render(request, 'sesion/registro.html', {'form': form})
+
 
 class MascotaViewSet(viewsets.ModelViewSet):
     queryset = Mascota.objects.all()

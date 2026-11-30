@@ -25,89 +25,60 @@
             <span class="navbar-toggler-icon" aria-hidden="true"></span>
             </button>
             <dialog class="drawer drawer-end" tabindex="-1" id="navbarNavAltMarkup" aria-labelledby="navbarNavAltMarkupLabel">
-            <div class="drawer-header">
-                <h5 class="drawer-title" id="navbarNavAltMarkupLabel">Menu</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-            </div>
-            <div class="drawer-body">
-                <div class="nav nav-pills navbar-nav ms-auto botoncitos">
-                <a class="nav-link boton" href="inicio"> Inicio </a>
-                <a class="nav-link boton" href="mascotas"> Nuestros peluditos </a>
-                <a class="nav-link boton" href="nosotros"> Sobre nosotros </a>
-
-                {% if user.is_authenticated and user.is_staff %}
-
-                    <!-- Usuario staff -->
-                    <a class="nav-link boton" href="/admin/">
-                        Panel admin
-                    </a>
-
-                    <div class="dropdown ms-auto">
-                        <button class="btn-solid theme-inverse perfil"
-                                type="button"
-                                data-bs-toggle="menu"
-                                aria-expanded="false">
-
-                            <img class="avatar-img"
-                                src="{% static 'sesion/img/paw.png' %}"
-                                width="50"
-                                height="50">
-                        </button>
-
-                        <div class="menu">
-                            <form method="POST" action="{% url 'logout' %}">
-                                {% csrf_token %}
-                                <button type="submit" class="dropdown-item">
-                                    Cerrar sesión
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-
-                {% elif user.is_authenticated and not user.is_staff %}
-
-                    <!-- Usuario normal -->
-                    <div class="dropdown ms-auto">
-                        <button class="btn-solid theme-inverse perfil"
-                                type="button"
-                                data-bs-toggle="menu"
-                                aria-expanded="false">
-
-                            <img class="avatar-img"
-                                src="{% static 'sesion/img/paw.png' %}"
-                                width="50"
-                                height="50">
-                        </button>
-
-                        <div class="menu">
-                            <form method="POST" action="{% url 'logout' %}">
-                                {% csrf_token %}
-                                <button type="submit" class="dropdown-item">
-                                    Cerrar sesión
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-
-                {% else %}
-
-                    <!-- Usuario sin sesión iniciada -->
-                    <div class="d-flex gap-2 ms-auto">
-
-                        <a href="{% url 'login' %}" class="btn btn-outline-success">
-                            Iniciar sesión
-                        </a>
-
-                        <a href="{% url 'registro' %}" class="btn btn-success">
-                            Registrarse
-                        </a>
-
-                    </div>
-
-                {% endif %}
-
+                <div class="drawer-header">
+                    <h5 class="drawer-title" id="navbarNavAltMarkupLabel">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
                 </div>
-            </div>
+                <div class="drawer-body">
+                    <div class="nav nav-pills navbar-nav ms-auto botoncitos">
+                        <a class="nav-link boton" href="inicio"> Inicio </a>
+                        <a class="nav-link boton" href="mascotas"> Nuestros peluditos </a>
+                        <a class="nav-link boton" href="nosotros"> Sobre nosotros </a>
+
+                        <!-- Usuario Adoptante -->
+                        {% if user.is_authenticated %}
+
+                            <div class="dropdown ms-auto usuario_fondo">
+                                <button class="btn-solid theme-inverse perfil"
+                                        type="button"
+                                        data-bs-toggle="menu"
+                                        aria-expanded="false">
+
+                                    <img class="avatar-img"
+                                        src="{% static 'sesion/img/paw.png' %}"
+                                        width="50"
+                                        height="50">
+                                </button>
+                                <div class="menu">
+                                    <p class="dato-usuario">
+                                        ¡Hola, {{user.username}}! 
+                                        Eres un usuario de tipo <strong> adoptante </strong> 
+                                    </p>
+                                    <hr class="menu-divider">
+                                    <a class="menu-item fav" href="#"> <img src="{% static 'sesion/img/fav.png' %}"> Mis favoritos </a>
+                                    <hr class="menu-divider">
+                                    <form method="POST" action="{% url 'logout' %}">
+                                        {% csrf_token %}
+                                        <a class="menu-item out" href="#"> <img src="{% static 'sesion/img/logout.png' %}"> Cerrar sesión </a>
+                                    </form>
+                                </div>
+                            </div>
+
+                        <!-- Sin inicio de sesion -->
+                        {% else %}
+
+                            <div class="d-flex gap-2 ms-auto">
+                                <a href="{% url 'login' %}" class="btn btn-outline-success">
+                                    Iniciar sesión
+                                </a>
+
+                                <a href="{% url 'registro' %}" class="btn btn-success">
+                                    Registrarse
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>             
+                </div>
             </dialog>
         </div>
         </nav> <br><br><br>

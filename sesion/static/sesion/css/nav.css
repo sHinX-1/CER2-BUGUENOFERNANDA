@@ -23,3 +23,32 @@
 .boton:hover {
     color: #ffffff !important;
 }
+
+.perfil {
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    background-color: rgba(255, 255, 255);
+    border-radius: 50%;
+    border: none;
+}
+
+.dato-usuario {
+    padding: 2%;
+    text-align: center;
+}
+
+.menu .menu-item img {
+    width: 32px !important;
+    height: 32px !important;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+.menu .fav:hover img {
+    content: url("../img/fav-col.png");
+}
+
+.menu .out:hover img {
+    content: url("../img/logout-col.png");
+}
