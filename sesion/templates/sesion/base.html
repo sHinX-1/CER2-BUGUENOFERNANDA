@@ -36,7 +36,7 @@
                         <a class="nav-link boton" href="nosotros"> Sobre nosotros </a>
 
                         <!-- Usuario Adoptante -->
-                        {% if user.is_authenticated %}
+                        {% if user.is_authenticated and not user.is_staff %}
 
                             <div class="dropdown ms-auto usuario_fondo">
                                 <button class="btn-solid theme-inverse perfil"
@@ -59,7 +59,42 @@
                                     <hr class="menu-divider">
                                     <form method="POST" action="{% url 'logout' %}">
                                         {% csrf_token %}
-                                        <a class="menu-item out" href="#"> <img src="{% static 'sesion/img/logout.png' %}"> Cerrar sesión </a>
+                                        <button type="submit" class="menu-item out">
+                                            <img src="{% static 'sesion/img/logout.png' %}">
+                                            Cerrar sesión
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        
+                        {% elif user.is_authenticated and user.is_staff %}  
+                            <div class="dropdown ms-auto usuario_fondo">
+                                <button class="btn-solid theme-inverse perfil"
+                                        type="button"
+                                        data-bs-toggle="menu"
+                                        aria-expanded="false">
+
+                                    <img class="avatar-img"
+                                        src="{% static 'sesion/img/paw.png' %}"
+                                        width="50"
+                                        height="50">
+                                </button>
+                                <div class="menu">
+                                    <p class="dato-usuario">
+                                        ¡Hola, {{user.username}}! 
+                                        Eres un usuario de tipo <strong> adoptante </strong> 
+                                    </p>
+                                    <hr class="menu-divider">
+                                    <a class="menu-item fav" href="#"> <img src="{% static 'sesion/img/fav.png' %}"> Mis favoritos </a>
+                                    <hr class="menu-divider">
+                                    <a class="menu-item administracion" href="admin"> <img src="{% static 'sesion/img/admin.png' %}"> Panel de Administración </a>
+                                    <hr class="menu-divider">
+                                    <form method="POST" action="{% url 'logout' %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="menu-item out">
+                                            <img src="{% static 'sesion/img/logout.png' %}">
+                                            Cerrar sesión
+                                        </button>
                                     </form>
                                 </div>
                             </div>

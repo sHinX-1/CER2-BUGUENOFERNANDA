@@ -49,6 +49,10 @@
     content: url("../img/fav-col.png");
 }
 
+.menu .administracion:hover img {
+    content: url("../img/admin-col.png");
+}
+
 .menu .out:hover img {
     content: url("../img/logout-col.png");
 }
