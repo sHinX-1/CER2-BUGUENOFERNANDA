@@ -31,9 +31,9 @@
                 </div>
                 <div class="drawer-body">
                     <div class="nav nav-pills navbar-nav ms-auto botoncitos">
-                        <a class="nav-link boton" href="inicio"> Inicio </a>
-                        <a class="nav-link boton" href="mascotas"> Nuestros peluditos </a>
-                        <a class="nav-link boton" href="nosotros"> Sobre nosotros </a>
+                        <a class="nav-link boton" href="/inicio/"> Inicio </a>
+                        <a class="nav-link boton" href="/mascotas/"> Nuestros peluditos </a>
+                        <a class="nav-link boton" href="/nosotros/"> Sobre nosotros </a>
 
                         <!-- Usuario Adoptante -->
                         {% if user.is_authenticated and not user.is_staff %}
@@ -87,7 +87,7 @@
                                     <hr class="menu-divider">
                                     <a class="menu-item fav" href="#"> <img src="{% static 'sesion/img/fav.png' %}"> Mis favoritos </a>
                                     <hr class="menu-divider">
-                                    <a class="menu-item administracion" href="admin"> <img src="{% static 'sesion/img/admin.png' %}"> Panel de Administración </a>
+                                    <a class="menu-item administracion" href="/admin/"> <img src="{% static 'sesion/img/admin.png' %}"> Panel de Administración </a>
                                     <hr class="menu-divider">
                                     <form method="POST" action="{% url 'logout' %}">
                                         {% csrf_token %}

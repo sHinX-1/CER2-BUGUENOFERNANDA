@@ -1,0 +1,19 @@
+body {
+    background-image: url("../img/fondo_detalle.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+.universo {
+    margin-left: 10%;
+    margin-right: 10%;
+    padding: 5%;
+    border: 1px dashed gray;
+    background-color: rgba(219, 252, 216, 0.7);
+}
+
+.info {
+    display: flex;
+}

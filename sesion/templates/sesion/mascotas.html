@@ -59,33 +59,14 @@
                 </p>
 
                 <div class="d-flex justify-content-center">
-                    <button class="btn-outline theme-info"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#collapseMascota{{ mascota.pk }}">
-                        Ver detalles
-                    </button>
+                    <a class="detallito-btn" href="{% url 'detalle' mascota.id %}" target="_blank"> Ver detalles </a>
                 </div>
-
-                <div class="collapse mt-3" id="collapseMascota{{ mascota.pk }}">
-                    <div class="card card-body text-start">
-                        <p>
-                            <strong>Especie:</strong> {{ mascota.especie.nombre }}<br>
-                            <strong>Sexo:</strong> {{ mascota.sexo }}<br>
-                            <strong>Edad:</strong> {{ mascota.edad_aproximada }}<br>
-                            <strong>Descripción:</strong> {{ mascota.descripcion }}<br>
-                        </p>
-                    </div>
-                </div>
-
             </div>
-
         </div>
     </div>
 
     {% empty %}
         <p> Actualmente no hay mascotas registradas :( </p>
     {% endfor %}
-
 </div>
 {% endblock %}

@@ -131,3 +131,4 @@ MAILERS = {
 LOGIN_REDIRECT_URL = 'inicio'
 LOGOUT_REDIRECT_URL = 'inicio'
 DOG_API_KEY = 'live_JJUDqEGnk9vxNrIi6VGNzHUpJbPzClAsgmDJ1jhVRK67RlA972VxreEFgKLp7ojl'
+CAT_API_KEY = 'live_ebkjDZT6V5Ki4l6QdqUl0Jn5GrqnqhrnHFfLCapShYjMqUOnUewVqjRkqspEawUt'

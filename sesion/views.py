@@ -1,9 +1,48 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from .models import Mascota, Especie
 from .forms import Registro
 from rest_framework import viewsets
 from .serializers import MascotaSerializer, EspecieSerializer
-from django.contrib import messages
+import requests
+from django.conf import settings
+
+
+def obtener_informacion_raza(nombre_raza, especie):
+
+    especie = especie.lower().strip()
+
+    if especie == "perro":
+        url = "https://api.thedogapi.com/v1/breeds/search"
+        api_key = settings.DOG_API_KEY
+
+    elif especie == "gato":
+        url = "https://api.thecatapi.com/v1/breeds/search"
+        api_key = settings.CAT_API_KEY
+
+    else:
+        return None
+
+    try:
+        respuesta = requests.get(
+            url,
+            params={"q": nombre_raza},
+            headers={"x-api-key": api_key},
+            timeout=10
+        )
+
+        respuesta.raise_for_status()
+
+        razas = respuesta.json()
+
+        for raza in razas:
+            if raza["name"].lower() == nombre_raza.lower():
+                return raza
+
+        return None
+
+    except requests.RequestException as e:
+        print("Error al consultar la API:", e)
+        return None
 
 # Create your views here.
 # INICIO, SOBRE NOSOTROS, MASCOTAS Y REGISTRO
@@ -36,16 +75,30 @@ def registro(request):
             usuario = form.save()
             usuario.is_staff = False
             usuario.is_superuser = False
-            messages.success(request,'¡Tu cuenta de adoptante ha sido creada exitosamente!')
-
             return redirect('inicio')
-
-            
-
     else:
         form = Registro()
 
     return render(request, 'sesion/registro.html', {'form': form})
+
+def detalle(request, id):
+    mascota = get_object_or_404(Mascota, id=id)
+
+    informacion_raza = None
+
+    if mascota.especie.nombre.lower() in ["perro", "gato"]:
+        informacion_raza = obtener_informacion_raza(
+            mascota.raza,
+            mascota.especie.nombre
+        )
+
+    return render(request, 'sesion/detalle.html', {
+        'mascota': mascota,
+        'informacion_raza': informacion_raza
+    })
+
+def favoritos(request):
+    return render(request, 'sesion/favoritos.html')
 
 
 class MascotaViewSet(viewsets.ModelViewSet):

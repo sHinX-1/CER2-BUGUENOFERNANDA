@@ -1,0 +1,89 @@
+{% extends 'sesion/base.html' %}
+{% load static %}
+
+{% block titulo %} Detalle sobre mascota {% endblock %}
+
+{% block estilos %}
+    <link rel="stylesheet" href="{% static 'sesion/css/detalle.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="universo">
+         <div class="universo">
+        <h1 class="titulo">Informe de mascota</h1>
+
+        <!-- Identificación -->
+        <section>
+            <h2>Datos generales</h2>
+
+            <div class="info">
+
+                {% if mascota.imagen %}
+                    <img
+                        src="{{ mascota.imagen }}"
+                        alt="Fotografía de {{ mascota.nombre }}"
+                        width="250"
+                    >
+                {% endif %}
+
+                <div class="datos">
+                    <p><strong>ID:</strong> {{ mascota.id }}</p>
+                    <p><strong>Nombre:</strong> {{ mascota.nombre }}</p>
+                    <p><strong>Especie:</strong> {{ mascota.especie.nombre }}</p>
+                    <p><strong>Raza:</strong> {{ mascota.raza }}</p>
+                    <p><strong>Sexo:</strong> {{ mascota.sexo.genero }}</p>
+                    <p><strong>Edad:</strong> {{ mascota.edad_aproximada }}</p>
+                </div>
+
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- Descripción -->
+        <section>
+            <h2>Descripción de la mascota</h2>
+            <p>{{ mascota.descripcion }}</p>
+        </section>
+
+        <hr>
+
+        <!-- Información de raza -->
+        <section>
+            {% if informacion_raza %}
+
+                {% if mascota.especie.nombre|lower == "perro" %}
+
+                    <h2>Información canina</h2>
+
+                    <p>Origen: {{ informacion_raza.origin|default:"No disponible" }}</p>
+                    <p>Temperamento: {{ informacion_raza.temperament|default:"No disponible" }}</p>
+                    <p>Grupo: {{ informacion_raza.breed_group|default:"No disponible" }}</p>
+                    <p>Esperanza de vida: {{ informacion_raza.life_span|default:"No disponible" }}</p>
+
+                {% elif mascota.especie.nombre|lower == "gato" %}
+
+                    <h2>Información felina</h2>
+
+                    <p>Origen: {{ informacion_raza.origin|default:"No disponible" }}</p>
+                    <p>Temperamento: {{ informacion_raza.temperament|default:"No disponible" }}</p>
+                    <p>Esperanza de vida: {{ informacion_raza.life_span|default:"No disponible" }}</p>
+                    <p>Descripción: {{ informacion_raza.description|default:"No disponible" }}</p>
+
+                {% endif %}
+
+            {% else %}
+
+                <p>No se encontró información adicional de esta raza.</p>
+
+            {% endif %}
+        </section>
+
+        <hr>
+
+        <a href="{% url 'mascotas' %}">
+            Volver al catálogo
+        </a>
+    </div>
+
+{% endblock %}
